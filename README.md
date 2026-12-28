@@ -4,26 +4,30 @@
 
 A native SwiftUI launcher for sending homebrew from an Apple Silicon Mac to an original Wii. Open the Homebrew Channel, choose an app, and follow the transfer in **Activity**. For disc mods, Wii Hub can also serve Storm Island files from your Mac using a read-only RiiFS server.
 
-[Quick start](#quick-start) · [Storm Island setup](docs/storm-island.md) · [Troubleshooting](#troubleshooting) · [Design](DESIGN.md) · [Changelog](CHANGELOG.md)
+[Download for Apple Silicon](https://github.com/quentinbona/quentin-wii-hub/releases/download/v1.0.0/Wii-Hub-1.0.0-macOS-arm64.zip) · [Quick start](#quick-start) · [Storm Island](docs/storm-island.md) · [Troubleshooting](#troubleshooting) · [Design](DESIGN.md) · [Changelog](CHANGELOG.md)
+
+![Wii Hub showing the app library, Riivolution controls and recent activity](docs/launcher.png)
 
 ## Quick start
 
-You need macOS 14 or later on Apple Silicon, the Xcode Command Line Tools, Homebrew Python 3.11 or later at `/opt/homebrew/bin/python3`, and a Wii with the [Homebrew Channel](https://wiibrew.org/wiki/Homebrew_Channel) already installed. Put both devices on the same trusted local network.
+You need an Apple Silicon Mac running macOS 14 or later, Homebrew Python 3.11 or later at `/opt/homebrew/bin/python3`, and a Wii with the [Homebrew Channel](https://wiibrew.org/wiki/Homebrew_Channel) installed. Connect both devices to the same trusted local network.
 
-1. Open the Homebrew Channel and press **HOME** to find the Wii’s IPv4 address. Check the Mac’s address under **System Settings → Wi-Fi → Details → TCP/IP**.
-2. Clone this repository and run the following commands. Replace both example addresses with your own.
+1. Download and unzip the [Mac release](https://github.com/quentinbona/quentin-wii-hub/releases/tag/v1.0.0). Open Terminal, type `cd ` with a trailing space, drag the extracted folder into Terminal and press **Return**.
+2. In the Homebrew Channel, press **HOME** to find the Wii’s IPv4 address. Find the Mac’s address under **System Settings → Wi-Fi → Details → TCP/IP**.
+3. Replace both example addresses below and run the commands in that folder. Configuration replaces any previous Wii Hub address settings.
 
 ```sh
-git clone https://github.com/quentinbona/quentin-wii-hub.git
-cd quentin-wii-hub
-python3 Launcher/configure.py --wii 10.0.0.20 --mac 10.0.0.10
-zsh Launcher/build.sh
+/opt/homebrew/bin/python3 Launcher/configure.py --wii 10.0.0.20 --mac 10.0.0.10
 open "Wii Hub.app"
 ```
 
-3. Return to the Homebrew Channel’s main screen. When its network icon lights up, choose **Send a file** or select a catalog app on the Mac. Allow local network access if macOS asks.
+4. Return to the Homebrew Channel’s main screen. When its network icon lights up, choose **Send a file** or a catalog app on the Mac. Allow local network access if macOS asks.
 
-The build creates a locally signed app. The launcher sends one executable into memory. It does not install a channel or change the Wii System Menu. An SD card or USB drive is unnecessary for the transfer itself. Individual apps may still require storage for assets or saves.
+The download is ad hoc signed and has no Apple notarization. If macOS blocks it, [build from source](#development) and run the configuration command above from the cloned folder.
+
+Wii Hub sends one executable into memory without installing a channel or changing the Wii System Menu. The transfer works without an SD card or USB drive. Some apps still need storage for assets or saves.
+
+For Storm Island, supply your original Wii Sports Resort disc and obtain the mod and Riivolution from their publishers. The [disc setup guide](docs/storm-island.md) covers the additional tools and files.
 
 ## Library
 
@@ -53,7 +57,11 @@ Wii Hub keeps settings in `~/WiiMods/settings.json`, downloads in `~/WiiMods/Hub
 
 ## Development
 
+Install Xcode Command Line Tools and the Python runtime listed above, then run the following in Terminal.
+
 ```sh
+git clone https://github.com/quentinbona/quentin-wii-hub.git
+cd quentin-wii-hub
 python3 -B Launcher/test_hub.py
 zsh Launcher/build.sh
 codesign --verify --deep --strict "Wii Hub.app"
@@ -62,3 +70,8 @@ codesign --verify --deep --strict "Wii Hub.app"
 The offline tests use synthetic executables and a simulated receiver. They exercise packet framing, connection retries, cache checks and server ownership. They cannot confirm that a game boots on a physical Wii.
 
 The [QB Design System](https://github.com/quentinbona/qb-design-system) supplies the visual conventions. This project is independent of Nintendo, Riivolution, Open Shop Channel and the Storm Island team. Game images, mod assets and third-party executables are excluded.
+
+
+## License
+
+The [MIT license](LICENSE) covers Quentin Bona’s original Wii Hub code. Upstream RiiFS code shown in [the patch](tools/riifs.patch) remains subject to its original terms. Third-party apps, mods, games and trademarks belong to their respective owners.

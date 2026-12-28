@@ -1,0 +1,31 @@
+# macOS and local builds
+.DS_Store
+*.app/
+.build/
+DerivedData/
+__pycache__/
+*.py[cod]
+*.log
+*.crdownload
+*.part
+*.zip
+*.7z
+*.elf
+*.dol
+*.exe
+*.wad
+*.iso
+*.wbfs
+*.rvz
+*.gct
+*.brstm
+*.carc
+*.bin
+*.lock
+.env*
+settings.json
+/StormIsland/
+/Hub Library/
+/server/
+/transfer/
+/review/

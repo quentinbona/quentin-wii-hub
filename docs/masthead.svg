@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="294" viewBox="0 0 1120 294" role="img" aria-labelledby="title desc">
+  <title id="title">Wii Hub by Quentin Bona</title>
+  <desc id="desc">A wireless homebrew launcher for macOS. An illustrated remote sits across four concentric radio waves.</desc>
+  <rect width="1120" height="294" fill="#f3f0e8"/>
+  <path d="M44 65H1076M44 238H1076" fill="none" stroke="#cbc5b8"/>
+  <g font-family="monospace" font-size="15" letter-spacing="2" fill="#7a3045">
+    <text x="44" y="42">QB  /  QUENTIN BONA</text>
+    <text x="1076" y="42" text-anchor="end">MACOS   +   WII</text>
+    <text x="44" y="273">01   /   HOMEBREW</text>
+    <text x="1076" y="273" text-anchor="end">02   /   DISC MODS</text>
+  </g>
+  <text x="40" y="165" font-size="108" font-family="Newsreader, Georgia, serif" fill="#17233c" letter-spacing="-4">Wii Hub</text>
+  <text x="46" y="210" font-size="24" font-family="Space Grotesk, Arial, sans-serif" fill="#626879">Launch homebrew from your Mac over Wi-Fi.</text>
+  <clipPath id="art"><path d="M620 66H1076V237H620Z"/></clipPath>
+  <g clip-path="url(#art)">
+    <g fill="none" stroke="#7a3045" opacity=".45">
+      <circle cx="870" cy="152" r="71"/><circle cx="870" cy="152" r="105"/>
+      <circle cx="870" cy="152" r="139"/><circle cx="870" cy="152" r="173"/>
+    </g>
+    <g transform="translate(870 152) rotate(28)">
+      <rect x="-19" y="-76" width="49" height="164" rx="11" fill="#e7d8dc"/>
+      <rect x="-25" y="-82" width="50" height="164" rx="11" fill="#faf8f2" stroke="#17233c" stroke-width="2"/>
+      <path d="M-11 -54H11M0 -65V-43" stroke="#17233c" stroke-width="7"/>
+      <circle cy="-23" r="9" fill="#7a3045"/>
+      <path d="M-13 0H13" stroke="#cbc5b8" stroke-width="4" stroke-dasharray="4 6"/>
+      <g fill="#17233c"><circle cy="25" r="6"/><circle cy="44" r="6"/></g>
+      <path d="M-11 66H11" stroke="#7a3045" stroke-width="4" stroke-dasharray="3 3"/>
+    </g>
+  </g>
+</svg>
